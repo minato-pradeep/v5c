@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Splitter</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"] { width: 300px; padding: 8px; margin-bottom: 10px; }
+        input[type="checkbox"] { margin-right: 5px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>String Splitter (Web Demo)</h1>
+    <form action="/split" method="GET">
+        <label for="text">String to split:</label>
+        <input type="text" id="text" name="text" value="apple/banana/cherry" required>
+
+        <label for="separator">Separator:</label>
+        <input type="text" id="separator" name="separator" value="/" required>
+
+        <label><input type="checkbox" id="first" name="first" value="true"> Only first part?</label><br><br>
+        <button type="submit">Split String</button>
+    </form>
+</body>
+</html>
