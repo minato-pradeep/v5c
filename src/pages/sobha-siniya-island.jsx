@@ -655,7 +655,8 @@ const SobhaSiniyaIslandPage = ({ lang, setLang, content }) => {
                                                         {(() => {
                                                             try {
                                                                 const companyData = typeof prop.company === 'string' ? JSON.parse(prop.company) : prop.company;
-                                                                const dev = ((Array.isArray(companyData) && companyData[0]?.name) || "SOBHA REALTY").toUpperCase();
+                                                                const raw = (Array.isArray(companyData) && companyData[0]?.name) || "SOBHA REALTY";
+                                                                const dev = (typeof raw === 'string' ? raw : (raw?.name || "SOBHA REALTY")).toUpperCase();
                                                                 if (dev === 'SOBHA' || dev === 'SOBHA REALTY') return "Sobha Realty";
                                                                 return dev;
                                                             } catch (e) {

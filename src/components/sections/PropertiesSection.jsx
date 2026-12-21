@@ -327,9 +327,10 @@ const PropertiesSection = ({ properties, user, content, layout = 'horizontal', i
                           {/* 1. Developer - Small, Gold */}
                           <p className="text-[#D4AF37] text-[10px] font-bold tracking-[0.2em] mb-1">
                             {(() => {
-                              const dev = (Array.isArray(prop.company) && prop.company.length > 0
+                              const raw = (Array.isArray(prop.company) && prop.company.length > 0
                                 ? (prop.company[0]?.name || prop.company[0])
                                 : (prop.company || prop.developer || "SOBHA REALTY"));
+                              const dev = typeof raw === 'string' ? raw : (raw?.name || "SOBHA REALTY");
 
                               if (dev.toUpperCase() === 'SOBHA' || dev.toUpperCase() === 'SOBHA REALTY') return "Sobha Realty";
                               return dev;

@@ -12,6 +12,8 @@ const companyLogos = {
 
 export const getCompanyLogo = (companyName) => {
   if (!companyName) return null;
-  const normalized = companyName.toUpperCase().trim();
+  const name = typeof companyName === 'string' ? companyName : (companyName?.name || '');
+  if (!name) return null;
+  const normalized = name.toUpperCase().trim();
   return companyLogos[normalized] || null;
 };
